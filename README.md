@@ -48,12 +48,6 @@ Commands marked **host** need operator rights (or cheats on, when hosting from y
 - `world/kbmanhunt.json` stores the hunt in each world.
 - `config/kbmanhunt-wins.json` stores the win board, shared by every world on that computer or server.
 
-## Upgrading from PauseHunt
-
-KB Manhunt is the new name for PauseHunt. Remove the old `pausehunt` jar before adding this one; the game refuses to start with both installed.
-
-Saved hunts, wins and tracker compasses carry over automatically.
-
 ## Building
 
 You need JDK 25.
