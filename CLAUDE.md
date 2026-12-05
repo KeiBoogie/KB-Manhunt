@@ -24,6 +24,7 @@ This mod was built and tested in a claude.ai chat under the name PauseHunt, and 
   - `SelfTest.java`: dev only, and left out of the jar by `build.gradle`.
 - `src/compat/<mc version>/java/.../Compat.java`: the few calls whose names differ between 26.2 and 26.3. Only the folder for the version being built is compiled.
 - `src/gametest/`: the real-client test. It's dev only and only exists with `-PclientTest`.
+- `sunrise/kbmanhunt/`: the Sunrise port, in Rust. See the Sunrise section.
 
 ## Build
 
@@ -107,10 +108,29 @@ Last known results (1.4.0): self-test 54 / 13 / 49 OK on both 26.2 and 26.3; cli
 
 ## Release
 
-1. Bump `mod_version` in `gradle.properties` and add an entry to `CHANGELOG.md`.
-2. Run both tests, on 26.2 at least.
-3. Run `./build-both.sh`.
-4. Publish a GitHub release with the two jars from `dist/`, for example `gh release create v1.4.0 dist/*.jar`.
+1. Bump `mod_version` in `gradle.properties`, and `version` in `sunrise/kbmanhunt/sunrise-mod.toml` and `Cargo.toml` to match (`build-both.sh` refuses a mismatch). Add an entry to `CHANGELOG.md`.
+2. Run both tests, on 26.2 at least, and `cargo test` in `sunrise/kbmanhunt`.
+3. Run `./build-both.sh`. It puts three files in `dist/`, plus `release-notes.md`, a table of what each file works on:
+   - `kb-manhunt-<version>+26.3.jar` and `kb-manhunt-<version>+26.2.jar` (Fabric)
+   - `kb-manhunt-<version>+26.3-sunrise-dev-2026-11-26-ba1f24e.smod` (Sunrise; the name gives the Minecraft version and the Sunrise build)
+4. Publish a GitHub release with all of them, for example `gh release create v1.4.0 dist/*.jar dist/*.smod --notes-file dist/release-notes.md`. Every release must carry the `.smod` and its line in the notes.
+
+## Sunrise
+
+[Sunrise](https://github.com/sunrise-org/sunrise) is Minecraft 26.3 rewritten in Rust. It can't load Java mods, so `sunrise/kbmanhunt` is a separate port of the same mod: a native Sunrise mod (a `.smod`, which is a source package the launcher compiles on each player's computer).
+
+- **Pinned build.** It is made for Sunrise `dev-2026-11-26-ba1f24e` only: `[native] sunrise = "ba1f24e4ad41246b558230aa665539dc768b1287"` in `sunrise-mod.toml`. `build-both.sh` names the file after `SUNRISE_TAG`; change both together. To move to a newer Sunrise, use `cargo sunrise-mod pin`, then fix whatever no longer compiles.
+- **Files.** `src/hunt.rs` is `Hunt.java`, `state.rs` is `HuntState.java`, `wins.rs` is `Wins.java`, `commands.rs` is `HuntCommands.java`, and `lib.rs` holds the hooks (the mixins' and `KBManhunt.java`'s job). The save files use the same JSON as the Java mod, so a world can move between the two; the unit tests read files the Java mod wrote.
+- **Tooling.** Needs Rust (rustup) and the mod tool in `~/.sunrise/bin` (`cargo sunrise-mod`), which isn't on PATH permanently: `build-both.sh` adds it. `cargo sunrise-mod check` compiles against the pinned game; `cargo sunrise-mod build` packs `target/sunrise-mod/kbmanhunt.smod`. `.sunrise/` (the SDK) and `target/` aren't committed.
+- **Windows build trap.** The build needs MinGW (`dlltool`, `as`) inside the rustup toolchain `1.99.1-x86_64-pc-windows-gnu`, which rustup doesn't ship. On this machine `~/.rustup/toolchains/1.99.1-x86_64-pc-windows-gnu/mingw64` is a junction to the Sunrise launcher's copy in `%APPDATA%/horizon-launcher/rust/1.99.1-x86_64-pc-windows-gnu/mingw64`. Symptoms without it: "dlltool.exe: program not found", or "libgcc_s_seh-1.dll is missing".
+- **How it differs.** Sunrise mods use hooks, not mixins:
+  - All state lives in a global `Mutex`, taken with `try_lock` (`with_hunt`), because something the hunt does can fire a hook again in the same call.
+  - The world freeze runs `tick freeze` through `run_command`. Titles also go through `/title`, targeting the player's UUID.
+  - Paused players can't be skipped, so their hunger, fire, air, health and effects are snapshotted at pause and restored on resume (effects are removed, then added again, since adding only lengthens). Damage, interactions, breaking blocks and portal travel are cancelled for held players.
+  - Held vehicles are teleported back when they move. Players are teleported back only past 0.2 blocks, so a fall isn't reset.
+  - `dragon_fight_won` gets a read-only host, so it sets a flag and the next server tick ends the hunt.
+  - The win board uses the per-player sidebar (`PlayerRef::set_sidebar`), not scoreboard packets.
+- **Testing.** There's no self-test yet. A real Sunrise game needs resources prepared from the owner's own Minecraft 26.3 (`sunrise-prepare`); never download Mojang's files. Then `cargo sunrise-mod run --resources <folder>`.
 
 ## A new Minecraft version
 

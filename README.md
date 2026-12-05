@@ -23,6 +23,10 @@ It's built for groups who host from their own game with **Open to LAN** (or e4mc
 
 Players who join don't need anything installed.
 
+### Sunrise
+
+There's also a build for [Sunrise](https://github.com/sunrise-org/sunrise), the Rust rewrite of Minecraft: the `.smod` file in each release. Its name says what it works on, for example `kb-manhunt-1.4.0+26.3-sunrise-dev-2026-11-26-ba1f24e.smod` is for Minecraft 26.3 on Sunrise `dev-2026-11-26-ba1f24e`, and only that Sunrise build. Its source is in [`sunrise/kbmanhunt`](sunrise/kbmanhunt).
+
 ## Commands
 
 Commands marked **host** need operator rights (or cheats on, when hosting from your own game).
@@ -55,8 +59,10 @@ You need JDK 25.
 ```sh
 ./gradlew build                                                         # 26.3
 ./gradlew build -Pminecraft_version=26.2 -Pfabric_api_version=0.161.0+26.2  # 26.2
-./build-both.sh                                                         # both, into dist/
+./build-both.sh                                                         # both jars and the Sunrise mod, into dist/
 ```
+
+The Sunrise mod needs Rust and the Sunrise mod tool (`cargo sunrise-mod`); see [`sunrise/kbmanhunt`](sunrise/kbmanhunt).
 
 ## License
 

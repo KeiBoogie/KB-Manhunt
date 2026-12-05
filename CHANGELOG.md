@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- A build for Sunrise, the Rust rewrite of Minecraft: `kb-manhunt-<version>+26.3-sunrise-dev-2026-11-26-ba1f24e.smod`, for Minecraft 26.3 on Sunrise `dev-2026-11-26-ba1f24e`. Same commands, save files and win board as the Fabric jars.
+
 ## 1.4.0
 - Renamed from PauseHunt to KB Manhunt (mod id `kbmanhunt`).
 - Saved hunts, the win board file and tracker compasses from PauseHunt carry over automatically.

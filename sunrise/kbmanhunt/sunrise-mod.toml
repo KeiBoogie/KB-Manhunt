@@ -1,0 +1,12 @@
+id = "kbmanhunt"
+name = "KB Manhunt"
+version = "1.4.0"
+description = "Manhunt for a world opened to LAN. Pauses the whole world when anyone leaves instead of counting it as a loss, picks up where it left off after the world is closed and reopened, and keeps a win board."
+authors = ["KeiBoogie"]
+license = "MIT"
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "both"
+
+[native]
+game = "26.3"
+sunrise = "ba1f24e4ad41246b558230aa665539dc768b1287"

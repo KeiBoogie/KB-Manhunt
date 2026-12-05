@@ -1,0 +1,7 @@
+summary = "Manhunt for a world opened to LAN, with pauses instead of losses."
+description = """
+Runners try to kill the dragon while hunters chase them with tracking compasses. If anyone in the hunt leaves, \
+the whole world pauses until they're back instead of the hunt being lost, and a hunt survives closing and \
+reopening the world. Head start, runner lives, spectating after a win, and a win board across every world. \
+Only the host needs it; players join with an unmodded game."""
+categories = ["utility"]

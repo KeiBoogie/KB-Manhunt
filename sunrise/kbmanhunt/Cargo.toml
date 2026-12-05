@@ -1,0 +1,15 @@
+[package]
+name = "mod-kbmanhunt"
+version = "1.4.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command. Any other
+# registry dependency is pinned in Cargo.lock by `cargo sunrise-mod build`.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Sunrise puts native mods' log records in the game's logs/latest.log.
+log = "0.4"
+# Keeps runners, hunters and the win board in the order they were added, as the Java mod's LinkedHashMap does.
+indexmap = { version = "2", features = ["serde"] }
