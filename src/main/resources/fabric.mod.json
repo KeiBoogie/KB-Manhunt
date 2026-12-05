@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "kbmanhunt",
+	"version": "${version}",
+	"name": "KB Manhunt",
+	"description": "Server-side manhunt for Fabric. Pauses the whole world when anyone leaves instead of counting it as a loss, picks up where it left off after the world is closed and reopened, and keeps a win board. Works when hosting with Open to LAN.",
+	"authors": [
+		"KeiBoogie"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.keiboogie.kbmanhunt.KBManhunt"
+		]
+	},
+	"mixins": [
+		"kbmanhunt.mixins.json"
+	],
+	"breaks": {
+		"pausehunt": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~${mcVersion}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

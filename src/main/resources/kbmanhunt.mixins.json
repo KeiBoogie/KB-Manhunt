@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "dev.keiboogie.kbmanhunt.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"EnderDragonFightMixin",
+		"ServerGamePacketListenerImplMixin",
+		"ServerPlayerMixin",
+		"TickRateManagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
