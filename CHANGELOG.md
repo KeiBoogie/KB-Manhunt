@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+- Sunrise build: players can now join with a plain Sunrise or vanilla Minecraft. 1.4.1 turned away anyone who didn't have KB Manhunt installed too ("Install these mods to join"); now only the host needs it.
+- The Fabric jars are unchanged apart from the version number.
+
 ## 1.4.1
 - The Fabric jars are unchanged from 1.4.0 apart from the version number.
 - A build for Sunrise, the Rust rewrite of Minecraft: `kb-manhunt-1.4.1+26.3-sunrise-dev-2026-11-26-ba1f24e.smod`, for Minecraft 26.3 on Sunrise `dev-2026-11-26-ba1f24e`. Same commands, save files and win board as the Fabric jars.

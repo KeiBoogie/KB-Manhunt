@@ -1,11 +1,14 @@
 id = "kbmanhunt"
 name = "KB Manhunt"
-version = "1.4.1"
+version = "1.4.2"
 description = "Manhunt for a world opened to LAN. Pauses the whole world when anyone leaves instead of counting it as a loss, picks up where it left off after the world is closed and reopened, and keeps a win board."
 authors = ["KeiBoogie"]
 license = "MIT"
-# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
-side = "both"
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins.
+# "server": only the host needs it. Sunrise sends joining players the list of every "both" mod and turns away
+# anyone missing one (a stock Sunrise, or vanilla Minecraft, which sends no list at all). A "server" mod is never
+# in that list, and it still runs in the host's own game when the world is opened to LAN.
+side = "server"
 
 [native]
 game = "26.3"
