@@ -113,8 +113,15 @@ fn modifier_id(id: &str) -> Identifier {
 }
 
 /// A title and subtitle, as vanilla's `/title` sends them: fade in 5 ticks, stay 40, fade out 10.
+///
+/// The mod API has no title call, so this runs `/title`. It names the player: `/title` only takes players, and
+/// a UUID counts as "any entity" to the command parser, so the game refuses it (vanilla does the same).
 pub fn title(host: &mut dyn ServerHost, p: PlayerRef, text: &str, color: Color, subtitle: &str) {
-    let who = uuid_string(p.uuid());
+    let Some(who) = p.name(host).filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.'))
+    else {
+        return;
+    };
+    let who = who.to_owned();
     let commands = host.commands();
     commands.run_command(&format!("title {who} times 5 40 10"));
     commands.run_command(&format!("title {who} subtitle {}", title_json(subtitle, None)));

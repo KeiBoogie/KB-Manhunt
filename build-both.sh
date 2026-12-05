@@ -28,7 +28,8 @@ cp build/libs/kb-manhunt-*+26.2.jar dist/
 smod="kb-manhunt-$version+$SUNRISE_MC-sunrise-$SUNRISE_TAG.smod"
 (
     cd sunrise/kbmanhunt
-    PATH="$HOME/.sunrise/bin:$PATH" cargo sunrise-mod build
+    # The build needs MinGW from the toolchain's own folder (see CLAUDE.md, Sunrise).
+    PATH="$HOME/.sunrise/bin:$HOME/.rustup/toolchains/1.99.1-x86_64-pc-windows-gnu/mingw64/bin:$PATH" cargo sunrise-mod build
 )
 cp sunrise/kbmanhunt/target/sunrise-mod/kbmanhunt.smod "dist/$smod"
 
